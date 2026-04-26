@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+
+    <!-- Identificador único do LaunchAgent -->
+    <key>Label</key>
+    <string>com.user.ipad-sidecar</string>
+
+    <!-- Caminho do script (o install.sh substitui PLACEHOLDER pelo caminho real) -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>SCRIPT_PATH_PLACEHOLDER</string>
+    </array>
+
+    <!-- Variáveis de ambiente opcionais:
+         IPAD_NAME   → nome exato do iPad (ex: "iPad de Diego")
+         SHORTCUTS_NAME → nome do Shortcut criado no app Atalhos
+    -->
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>IPAD_NAME</key>
+        <string></string>
+        <key>SHORTCUTS_NAME</key>
+        <string>Conectar iPad Sidecar</string>
+        <key>PATH</key>
+        <string>/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    </dict>
+
+    <!-- Executa ao fazer login (não no boot, pois precisa de sessão do usuário) -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <!-- Aguarda 30 s após o login para o sistema e o Bluetooth estabilizarem -->
+    <key>StartInterval</key>
+    <integer>0</integer>
+
+    <key>ThrottleInterval</key>
+    <integer>30</integer>
+
+    <!-- Não reinicia automaticamente em caso de falha -->
+    <key>KeepAlive</key>
+    <false/>
+
+    <!-- Redireciona logs -->
+    <key>StandardOutPath</key>
+    <string>LOG_PATH_PLACEHOLDER</string>
+
+    <key>StandardErrorPath</key>
+    <string>LOG_PATH_PLACEHOLDER</string>
+
+</dict>
+</plist>
